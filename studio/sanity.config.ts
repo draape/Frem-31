@@ -1,16 +1,14 @@
-import {defineConfig} from 'sanity'
+import {defineConfig, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {structure, singletonTypes} from './structure'
 import {templates} from './schemaTypes/templates'
 
-export default defineConfig({
-  name: 'default',
-  title: 'frem-31',
-
+// Everything both workspaces share: the content model, desk structure,
+// templates and singleton lock. Only the dataset differs.
+const shared = {
   projectId: 'auquaqxb',
-  dataset: 'test',
 
   plugins: [structureTool({structure}), visionTool()],
 
@@ -33,4 +31,11 @@ export default defineConfig({
         ? prev.filter((template) => !singletonTypes.has(template.templateId))
         : prev,
   },
-})
+} satisfies Omit<WorkspaceOptions, 'name' | 'basePath' | 'dataset'>
+
+// Production comes first, so editors land on the live site's content. Test is
+// a sandbox and holds the fixtures CI's e2e suite reads.
+export default defineConfig([
+  {...shared, name: 'production', title: 'frem-31', basePath: '/production', dataset: 'production'},
+  {...shared, name: 'test', title: 'frem-31 (test)', basePath: '/test', dataset: 'test'},
+])
