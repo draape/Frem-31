@@ -18,13 +18,15 @@ test.describe('Old WordPress URLs', () => {
     });
   }
 
+  // Handled by proxy.ts, before any cache. The redirect drops the query, so the
+  // visitor lands on the page's clean URL.
   test('a WordPress page id redirects to the surviving page', async ({ request }) => {
     const response = await request.get('/?page_id=57', { maxRedirects: 0 });
 
     expect(response.status()).toBe(301);
-    // Next passes the request's query through; the page's canonical URL
-    // carries no query, so search engines consolidate on /fotball/.
-    expect(response.headers().location).toBe('/fotball/?page_id=57');
+    const location = new URL(response.headers().location, 'http://localhost');
+    expect(location.pathname).toBe('/fotball/');
+    expect(location.search).toBe('');
   });
 
   test('a WordPress post id redirects to its replacement', async ({ request }) => {
@@ -32,12 +34,20 @@ test.describe('Old WordPress URLs', () => {
     const response = await request.get(`/?p=${post!.wp_id}`, { maxRedirects: 0 });
 
     expect(response.status()).toBe(301);
-    expect(response.headers().location).toBe(`${post!.target}?p=${post!.wp_id}`);
+    const location = new URL(response.headers().location, 'http://localhost');
+    expect(location.pathname).toBe(post!.target);
+    expect(location.search).toBe('');
   });
 
-  test('a page id only matches exactly', async ({ request }) => {
+  test('an id WordPress never had serves the home page', async ({ request }) => {
     // 57 is /fotball/; 157 is no WordPress page, so `/` is served as is.
     const response = await request.get('/?page_id=157', { maxRedirects: 0 });
+
+    expect(response.status()).toBe(200);
+  });
+
+  test('the home page without an id is untouched', async ({ request }) => {
+    const response = await request.get('/', { maxRedirects: 0 });
 
     expect(response.status()).toBe(200);
   });

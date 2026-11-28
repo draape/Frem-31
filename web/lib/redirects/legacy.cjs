@@ -8,8 +8,11 @@ const path = require('node:path');
 // - `redirect` the URL 301s to `target`, which is always a `keep` row's URL.
 //
 // Pages and posts also carry their WordPress id, because the old site linked
-// internally by id (`/?page_id=57`, `/?p=1234`). Those get a query redirect to
-// wherever the page or post ended up.
+// internally by id (`/?page_id=57`, `/?p=1234`). `legacyIdRedirects()` maps
+// those to wherever the page or post ended up; `proxy.ts` applies them. They
+// can't be `next.config` redirects: on Netlify the prerendered `/` is served
+// from a cache whose key ignores `page_id` and `p`, so a redirect matching on
+// the query only fires on a cache miss. Proxy runs before that cache.
 //
 // CommonJS on purpose: next.config.mjs (ESM) imports it, and so do the
 // Playwright specs, which are compiled to CommonJS and can't load an ES module.
@@ -26,27 +29,19 @@ function legacyRows() {
 }
 
 function legacyRedirects() {
-  return legacyRows().flatMap((row) => {
-    const redirects = [];
+  return legacyRows()
+    .filter((row) => row.disposition === 'redirect')
+    .map((row) => ({ source: row.source, destination: row.target, statusCode: MOVED }));
+}
 
-    if (row.disposition === 'redirect') {
-      redirects.push({ source: row.source, destination: row.target, statusCode: MOVED });
-    }
-
-    const queryKey = { page: 'page_id', post: 'p' }[row.type];
-    if (queryKey && row.wp_id) {
-      redirects.push({
-        source: '/',
-        // Anchored: `has` values are patterns, so a bare `57` would also
-        // match `?page_id=157`.
-        has: [{ type: 'query', key: queryKey, value: `^${row.wp_id}$` }],
-        destination: row.target,
-        statusCode: MOVED,
-      });
-    }
-
-    return redirects;
-  });
+// `{ 'page_id=57': '/fotball/', 'p=1234': '/kontaktpersoner/', ... }`
+function legacyIdRedirects() {
+  const queryKey = { page: 'page_id', post: 'p' };
+  return Object.fromEntries(
+    legacyRows()
+      .filter((row) => queryKey[row.type] && row.wp_id)
+      .map((row) => [`${queryKey[row.type]}=${row.wp_id}`, row.target])
+  );
 }
 
 // Just enough RFC 4180 for this file: comma-separated, fields optionally in
@@ -90,4 +85,4 @@ function parseCsv(text) {
   return rows;
 }
 
-module.exports = { legacyRows, legacyRedirects };
+module.exports = { legacyRows, legacyRedirects, legacyIdRedirects };

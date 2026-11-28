@@ -1,4 +1,4 @@
-import { legacyRedirects } from './lib/redirects/legacy.cjs';
+import { legacyIdRedirects, legacyRedirects } from './lib/redirects/legacy.cjs';
 
 // Fail the build up front, rather than at request time, when Sanity or the
 // site URL is not configured. The Sanity names are kept in sync with
@@ -34,6 +34,11 @@ const nextConfig = {
   // The old WordPress URLs all end in `/`. Matching them keeps every indexed
   // URL and inbound link working without a redirect hop.
   trailingSlash: true,
+  // Inlined at build time for proxy.ts, so the WordPress id redirects come from
+  // the same CSV as the path redirects without reading it at request time.
+  env: {
+    LEGACY_WP_ID_REDIRECTS: JSON.stringify(legacyIdRedirects()),
+  },
   async redirects() {
     return legacyRedirects();
   },

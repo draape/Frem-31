@@ -81,7 +81,7 @@ tests/e2e/             # Playwright tests
 - **Build:** `pnpm build` queries Sanity for all page paths (`generateStaticParams`), so it needs the `NEXT_PUBLIC_SANITY_*` variables and network access.
 - **Shadowed paths:** `/ui` belongs to a hand-written route, which takes priority over the catch-all at exactly that path. A Sanity page with that `fullPath` never renders and is left out of the build (`SHADOWED_PATHS` in `lib/sanity/paths.ts`). Pages below it, such as `/ui/child`, render as usual.
 - **Trailing slashes:** `trailingSlash: true`, so every page is served at `/path/`, matching the old WordPress URLs. Links, canonical URLs and the sitemap all use `pageHref()` from `lib/sanity/paths.ts`, so nothing the site emits costs a redirect hop.
-- **Old WordPress URLs:** `lib/redirects/legacy-urls.csv` lists every URL of the old frem-31.no — pages, posts, category, tag and author archives. Each either survives at the same URL or 301s to the page that replaced it, and `/?page_id=` and `/?p=` links redirect by WordPress id. `next.config.mjs` loads it through `lib/redirects/legacy.cjs`.
+- **Old WordPress URLs:** `lib/redirects/legacy-urls.csv` lists every URL of the old frem-31.no — pages, posts, category, tag and author archives. Each either survives at the same URL or 301s to the page that replaced it; `next.config.mjs` loads these through `lib/redirects/legacy.cjs`. The old site also linked by WordPress id (`/?page_id=57`, `/?p=1234`); `proxy.ts` redirects those, because on Netlify the cached home page would otherwise answer them before a `next.config` redirect could.
 - **Sitemap and robots:** `app/sitemap.ts` lists every published page except those with `seo.noIndex`; `app/robots.ts` points crawlers at it.
 
 ## Design Tokens
