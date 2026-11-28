@@ -2,11 +2,21 @@
 
 import { useState } from 'react';
 import { css } from '@/styled-system/css';
+import type { Pitch } from '@/lib/sanity';
 
-// Fixed on purpose: the Studio's EasyPlay calendar block has no settings.
-const EMBED_URL = 'https://www.easyplay.no/clubs/frem31?stadium=Frembanen_kunstgress';
+const CLUB_URL = 'https://www.easyplay.no/clubs/frem31';
+
+// One entry per pitch the Studio block can pick, keyed by its `pitch` value.
+// `stadium` is the pitch's name on EasyPlay with spaces as underscores. The
+// query parameter is `stadiums` (plural): EasyPlay ignores `stadium` and falls
+// back to its default pitch, which is why the old singular URL only appeared
+// to work for Frembanen.
+const PITCHES: Record<Pitch, { stadium: string; title: string }> = {
+  frembanen: { stadium: 'Frembanen_kunstgress', title: 'Banekalender - Frembanen' },
+  fremhuset: { stadium: 'Fremhuset', title: 'Bookingkalender - Fremhuset' },
+};
+
 const FALLBACK_MESSAGE = 'Kalenderen er midlertidig utilgjengelig. Besøk easyplay.no direkte.';
-const FALLBACK_URL = 'https://www.easyplay.no/clubs/frem31';
 
 const containerStyles = css({
   width: '100%',
@@ -68,7 +78,14 @@ const loadingStyles = css({
   borderRadius: '8px',
 });
 
-export function CalendarEmbed() {
+type CalendarEmbedProps = {
+  pitch?: Pitch;
+};
+
+export function CalendarEmbed({ pitch = 'frembanen' }: CalendarEmbedProps) {
+  const { stadium, title } = PITCHES[pitch];
+  const embedUrl = `${CLUB_URL}?stadiums=${encodeURIComponent(stadium)}`;
+
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
@@ -85,12 +102,7 @@ export function CalendarEmbed() {
     return (
       <div className={fallbackStyles}>
         <p className={fallbackTextStyles}>{FALLBACK_MESSAGE}</p>
-        <a
-          href={FALLBACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={fallbackLinkStyles}
-        >
+        <a href={CLUB_URL} target="_blank" rel="noopener noreferrer" className={fallbackLinkStyles}>
           Gå til EasyPlay
         </a>
       </div>
@@ -105,11 +117,11 @@ export function CalendarEmbed() {
         </div>
       )}
       <iframe
-        src={EMBED_URL}
+        src={embedUrl}
         className={iframeStyles}
         onLoad={handleLoad}
         onError={handleError}
-        title="Banekalender - Frembanen"
+        title={title}
         allowFullScreen
       />
     </div>

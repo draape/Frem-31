@@ -31,12 +31,18 @@ test.describe('Routing with the Sanity catch-all', () => {
     expect(response?.status()).toBe(404);
   });
 
-  // Holds with NEXT_PUBLIC_ENABLE_HOME_PAGE on or off.
-  test('/ resolves to the home page or redirects to /frembanen', async ({ page }) => {
+  test('/ renders the front page', async ({ page }) => {
     const response = await page.goto('/');
 
     expect(response?.ok()).toBe(true);
-    await expect(page).toHaveURL(/\/(frembanen)?$/);
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('a path without a trailing slash redirects to the one with it', async ({ request }) => {
+    const response = await request.get('/frembanen', { maxRedirects: 0 });
+
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe('/frembanen/');
   });
 });

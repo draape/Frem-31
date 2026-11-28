@@ -9,6 +9,7 @@ import {split} from './objects/split'
 import {card} from './objects/card'
 import {cardSection} from './objects/cardSection'
 import {feeTable} from './objects/feeTable'
+import {sponsors} from './objects/sponsors'
 import {callToAction} from './objects/callToAction'
 import {pricingTiers} from './objects/pricingTiers'
 import {hero} from './objects/hero'
@@ -28,6 +29,7 @@ export const schemaTypes = [
   card,
   cardSection,
   feeTable,
+  sponsors,
   callToAction,
   pricingTiers,
   hero,

@@ -85,6 +85,7 @@ export const page = defineType({
         {type: 'callToAction'},
         {type: 'pricingTiers'},
         {type: 'easyplayCalendar'},
+        {type: 'sponsors'},
       ],
       options: {
         insertMenu: {

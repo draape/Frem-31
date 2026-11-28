@@ -111,5 +111,7 @@ jobs:
           cache-dependency-path: studio/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit
-      - run: pnpm exec sanity schema validate
+      # The Studio has a production and a test workspace sharing one schema;
+      # with more than one, validate needs to be told which to read.
+      - run: pnpm exec sanity schema validate --workspace production
       - run: node --test functions/compute-full-path/fullPath.test.ts

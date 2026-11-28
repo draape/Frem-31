@@ -29,3 +29,11 @@ export function fullPathToSlug(fullPath: string): string[] {
 export function isShadowedPath(fullPath: string): boolean {
   return SHADOWED_PATHS.includes(fullPath);
 }
+
+// The URL a page is served at. The site runs with `trailingSlash: true` so the
+// old WordPress URLs (which all end in `/`) keep working unchanged; linking to
+// `/a` instead of `/a/` would cost every visitor and crawler a redirect. The
+// stored `fullPath` stays slash-free; only URLs we emit get the slash.
+export function pageHref(fullPath: string): string {
+  return fullPath.endsWith('/') ? fullPath : `${fullPath}/`;
+}

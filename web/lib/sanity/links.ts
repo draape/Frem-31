@@ -1,4 +1,5 @@
 import type { SanityLink } from './queries';
+import { pageHref } from './paths';
 
 export type ResolvedLink = {
   href: string;
@@ -16,7 +17,7 @@ export function resolveLink(link: SanityLink | null | undefined): ResolvedLink |
 
   switch (link.type) {
     case 'internal':
-      return link.internalPath ? { href: link.internalPath, newTab } : null;
+      return link.internalPath ? { href: pageHref(link.internalPath), newTab } : null;
     case 'external':
       return link.href ? { href: link.href, newTab } : null;
     case 'email':

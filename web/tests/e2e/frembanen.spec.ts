@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Frembanen Page', () => {
   test.beforeEach(async ({ page }) => {
-    // Explicit route: `/` depends on NEXT_PUBLIC_ENABLE_HOME_PAGE.
     await page.goto('/frembanen');
   });
 
@@ -18,7 +17,7 @@ test.describe('Frembanen Page', () => {
     // Body text with link to calendar (use specific text)
     const calendarLink = page.getByRole('link', { name: 'banekalenderen' });
     await expect(calendarLink).toBeVisible();
-    await expect(calendarLink).toHaveAttribute('href', '/banekalender');
+    await expect(calendarLink).toHaveAttribute('href', '/banekalender/');
   });
 
   test('should display address section with Google Maps', async ({ page }) => {

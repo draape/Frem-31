@@ -2,6 +2,15 @@
 
 Sanity Studio for project `auquaqxb`.
 
+## Workspaces
+
+The Studio has two workspaces with the same schema, switchable from the top bar:
+
+- **Production** (`/production`, dataset `production`) — the live site's content. Listed first, so it opens by default.
+- **Test** (`/test`, dataset `test`) — a sandbox, and the fixtures the web's e2e suite runs against in CI.
+
+With more than one workspace, schema commands need one named: `pnpm exec sanity schema validate --workspace production`. `pnpm exec sanity schema deploy` with no flag deploys both.
+
 ## Migrating the legacy pages
 
 `/frembanen` and `/banekalender` used to be hand-written routes in the web. `scripts/migrateLegacyPages.ts` creates them as `page` documents (`page-frembanen`, `page-banekalender`) and sets the site-settings header, footer and Facebook link to what those routes showed.

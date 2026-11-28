@@ -150,3 +150,17 @@ export function CardIcon() {
     </Svg>
   )
 }
+
+/** Sponsors — a row of three framed logo tiles. */
+export function SponsorsIcon() {
+  return (
+    <Svg name="sponsors">
+      <rect x="2.5" y="8.5" width="6" height="8" rx="1.5" />
+      <rect x="9.5" y="8.5" width="6" height="8" rx="1.5" />
+      <rect x="16.5" y="8.5" width="6" height="8" rx="1.5" />
+      <circle cx="5.5" cy="12.5" r="1.5" />
+      <path d="M11 14l1.5-3 1.5 3z" />
+      <line x1="18" y1="12.5" x2="21" y2="12.5" />
+    </Svg>
+  )
+}

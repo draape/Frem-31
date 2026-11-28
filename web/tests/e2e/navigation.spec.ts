@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Navigation comes from siteSettings in the Sanity dataset, as set by
-// studio/scripts/migrateLegacyPages.ts. These run on /frembanen, not /, which
-// depends on NEXT_PUBLIC_ENABLE_HOME_PAGE.
+// studio/scripts/migrateLegacyPages.ts. These run on /frembanen.
 test.describe('Navigation', () => {
   test('should show exactly Frembanen and Banekalender in the header', async ({ page }) => {
     await page.goto('/frembanen');
@@ -35,8 +34,8 @@ test.describe('Navigation', () => {
     // Click the header logo (the footer has one too)
     await page.click('header a[href="/"]');
 
-    // Lands on the home page, or on /frembanen while the home page flag is off
-    await expect(page).toHaveURL(/\/(frembanen)?$/);
+    // Lands on the home page
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
@@ -44,10 +43,10 @@ test.describe('Navigation', () => {
     await page.goto('/frembanen');
 
     // Click on Banekalender link
-    await page.click('a[href="/banekalender"]');
+    await page.click('a[href="/banekalender/"]');
 
     // Should be on banekalender page
-    await expect(page).toHaveURL('/banekalender');
+    await expect(page).toHaveURL('/banekalender/');
 
     // Calendar page content is visible
     const calendarTitle = page.locator('h1');

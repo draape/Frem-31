@@ -9,6 +9,17 @@ export const PAGE_PATHS_QUERY = defineQuery(
 
 export type PagePathsResult = string[];
 
+// Pages for the sitemap: every reachable page except those an editor has
+// hidden from search engines.
+export const SITEMAP_QUERY = defineQuery(
+  `*[_type == "page" && defined(path.fullPath) && seo.noIndex != true]{
+    "fullPath": path.fullPath,
+    _updatedAt
+  }`
+);
+
+export type SitemapResult = { fullPath: string; _updatedAt: string }[];
+
 // Image fields as `sanityImage()` reads them: the asset's dimensions plus the
 // editor's crop, hotspot and alt text.
 const IMAGE = `crop, hotspot, alt, decorative, asset->{ _id, metadata { dimensions } }`;
@@ -46,6 +57,7 @@ export const PAGE_BY_PATH_QUERY = defineQuery(
       },
       _type == "imageSection" => { caption, image{ ${IMAGE} } },
       _type == "mapEmbed" => { url, title },
+      _type == "easyplayCalendar" => { "pitch": coalesce(pitch, "frembanen") },
       _type == "split" => {
         kicker,
         title,
@@ -62,6 +74,10 @@ export const PAGE_BY_PATH_QUERY = defineQuery(
           "description": coalesce(description, reference->description),
           "href": reference->path.fullPath
         }
+      },
+      _type == "sponsors" => {
+        title,
+        items[]{ _key, name, url, logo{ ${IMAGE} } }
       },
       _type == "feeTable" => {
         groups[]{ _key, title, rows[]{ _key, label, price, note } }
@@ -101,6 +117,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(
         "internalTitle": internal->title
       }
     },
+    "footerAddress": footer.address,
     "facebook": socialLinks.facebook
   }`
 );
@@ -155,10 +172,15 @@ export type MapEmbedBlock = {
   title: string | null;
 };
 
-// No fields: the calendar's URL and fallback live in `CalendarEmbed`.
+// The EasyPlay pitches the Studio block can pick (`easyplayCalendar.pitch`).
+export type Pitch = 'frembanen' | 'fremhuset';
+
+// Only the pitch: the calendar's URL and fallback live in `CalendarEmbed`.
+// Blocks saved before the field existed resolve to Frembanen in the query.
 export type EasyplayCalendarBlock = {
   _type: 'easyplayCalendar';
   _key: string;
+  pitch: Pitch;
 };
 
 export type SplitBlock = {
@@ -229,6 +251,20 @@ export type UnknownBlock = {
   _key: string;
 };
 
+export type SponsorItem = {
+  _key: string;
+  name: string | null;
+  url: string | null;
+  logo: SanityImage | null;
+};
+
+export type SponsorsBlock = {
+  _type: 'sponsors';
+  _key: string;
+  title: string | null;
+  items: SponsorItem[] | null;
+};
+
 export type ContentBlock =
   | TextBlock
   | ImageSectionBlock
@@ -239,6 +275,7 @@ export type ContentBlock =
   | FeeTableBlock
   | CallToActionBlock
   | PricingTiersBlock
+  | SponsorsBlock
   | UnknownBlock;
 
 export type HeroHeader = {
@@ -293,5 +330,6 @@ export type SiteSettingsResult = {
         links: (SanityLink & { _key: string })[] | null;
       }[]
     | null;
+  footerAddress: string | null;
   facebook: string | null;
 } | null;

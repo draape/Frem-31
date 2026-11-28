@@ -1,6 +1,7 @@
 import type { FooterGroup, NavigationItem } from '@/lib/types';
 import { sanityFetch } from './client';
 import { resolveLink } from './links';
+import { pageHref } from './paths';
 import { SITE_SETTINGS_QUERY, type SanityLink, type SiteSettingsResult } from './queries';
 
 // The site settings, or null when Sanity can't be reached. Pages then render
@@ -17,7 +18,9 @@ export async function fetchSiteSettings(): Promise<SiteSettingsResult> {
 // Header items with a label and a published target, in Studio order.
 export function toHeaderItems(settings: SiteSettingsResult): NavigationItem[] {
   return (settings?.header ?? []).flatMap((item) =>
-    item.label && item.href ? [{ label: item.label, href: item.href, variant: 'link' as const }] : []
+    item.label && item.href
+      ? [{ label: item.label, href: pageHref(item.href), variant: 'link' as const }]
+      : []
   );
 }
 

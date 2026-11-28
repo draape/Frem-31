@@ -11,6 +11,7 @@ import {
   type SanityLink,
   type SiteSeoResult,
   fullPathToSlug,
+  pageHref,
   isShadowedPath,
   resolveLink,
   sanityFetch,
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageTitle = accent && page.title ? `${page.title} ${accent}` : page.title;
   const { title, description, imageUrl } = resolveSeo({ ...page, title: pageTitle }, site);
   // Relative paths resolve against the layout's metadataBase.
-  const url = page.seo?.canonical || fullPath;
+  const url = page.seo?.canonical || pageHref(fullPath);
   const images = imageUrl
     ? [{ url: imageUrl, width: SEO_IMAGE_WIDTH, height: SEO_IMAGE_HEIGHT }]
     : undefined;
