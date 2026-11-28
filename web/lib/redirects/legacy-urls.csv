@@ -1,0 +1,141 @@
+source,disposition,target,type,wp_id,title
+/,keep,/,page,,Forside (theme front page)
+/bandy/,keep,/bandy/,page,68,Bandy
+/bli-medlem/,keep,/bli-medlem/,page,2073,Bli medlem
+/fotball/,keep,/fotball/,page,57,Fotball
+/frembanen/,keep,/frembanen/,page,91,Frembanen
+/frembanen/banefordeling/,redirect,/frembanen/,page,1801,Banefordeling
+/frembanen/banetider-2/,keep,/frembanen/banetider-2/,page,1166,Istider på Frembanen
+/frembanen/beliggenhet/,redirect,/frembanen/,page,1787,Beliggenhet
+/fremhuset/,keep,/fremhuset/,page,12,Fremhuset
+/kontaktpersoner/,keep,/kontaktpersoner/,page,15,Kontakt oss
+/robotklubben-2/,keep,/robotklubben-2/,page,2161,Robotklubben
+/sommerskole/,keep,/sommerskole/,page,2158,Sommerskole
+/velkommen-til-alle-1-klassinger/,keep,/velkommen-til-alle-1-klassinger/,page,2035,Velkommen til alle 5- og 6-åringer!
+/wpbc-bfb-preview/,redirect,/fremhuset/,page,2147,Booking Form Preview
+/wpbc-booking-received/,redirect,/fremhuset/,page,2020,Booking Received
+/wpbc-booking/,redirect,/fremhuset/,page,2019,Bestillingsskjema
+/grasrotandelen/,keep,/grasrotandelen/,page,,Grasrotandelen (new page)
+/du-kan-leie-klubbhuset/,redirect,/fremhuset/,post,7,Du kan leie klubbhuset
+/nye-hjemmesider/,redirect,/,post,10,NYE HJEMMESIDER
+/innkalling-til-arsmote-for-frem-31/,redirect,/kontaktpersoner/,post,215,Innkalling til årsmøte for Frem-31
+/oppstart-1-klasse/,redirect,/velkommen-til-alle-1-klassinger/,post,272,OPPSTART 1. KLASSE
+/treningsavgift-handball-j2007-sesongen-20152016/,redirect,/,post,333,Treningsavgift Håndball J2007 – Sesongen 2015/2016
+/handball/,redirect,/,post,339,HÅNDBALL
+/oppstart-bandy-2008-2009/,redirect,/bandy/,post,357,OPPSTART BANDY 2008 & 2009
+/diomande-salg-gir-kunstgress/,redirect,/frembanen/,post,362,DIOMANDE-SALG GIR KUNSTGRESS
+/handballturnering-jenter-2007/,redirect,/,post,376,HÅNDBALLTURNERING JENTER 2007
+/informasjon-fra-handballavdelingen/,redirect,/,post,416,INFORMASJON FRA HÅNDBALLAVDELINGEN
+/arbeidet-pa-frembanen-har-startet/,redirect,/frembanen/,post,400,ARBEIDET PÅ FREMBANEN HAR STARTET
+/grasrotandelen-til-frem-31/,redirect,/grasrotandelen/,post,437,GRASROTANDELEN TIL FREM-31
+/nye-treningstider-for-bandy-2008-2009/,redirect,/bandy/,post,467,NYE TRENINGSTIDER FOR BANDY 2008 & 2009
+/minirunde-3-jenter-2007/,redirect,/,post,487,MINIRUNDE 3 – JENTER 2007
+/lille-gymsal-er-stengt/,redirect,/fotball/,post,492,LILLE GYMSAL ER STENGT
+/is-pa-frembanen/,redirect,/frembanen/banetider-2/,post,501,IS PÅ FREMBANEN
+/god-jul/,redirect,/,post,546,GOD JUL
+/isen-er-tilbake-pa-frembanen/,redirect,/frembanen/banetider-2/,post,559,ISEN ER TILBAKE PÅ FREMBANEN
+/handball-j07/,redirect,/,post,568,HÅNDBALL J07
+/bandytreningen-flyttes-til-frembanen/,redirect,/bandy/,post,572,BANDYTRENINGEN FLYTTES TIL FREMBANEN
+/aktiv-helg-for-frem-31/,redirect,/,post,587,AKTIV HELG FOR FREM-31
+/frem-deltok-pa-haslum-cup/,redirect,/bandy/,post,601,Frem deltok på Haslum Cup
+/innkalling-til-arsmote-sportsklubben-frem-31/,redirect,/kontaktpersoner/,post,620,INNKALLING TIL ÅRSMØTE SPORTSKLUBBEN FREM-31
+/minirunde-6-handball-j-2007/,redirect,/,post,640,Minirunde 6 – Håndball J 2007
+/kjop-din-kunstgressandel/,redirect,/frembanen/,post,643,KJØP DIN KUNSTGRESSANDEL
+/dugnadsfest-pa-frembanen/,redirect,/frembanen/,post,657,DUGNADSFEST PÅ FREMBANEN
+/velkommen-gressbanen-er-apen/,redirect,/frembanen/,post,662,VELKOMMEN! KUNSTGRESSET ER ÅPNET
+/apningsfest/,redirect,/frembanen/,post,710,ÅPNINGSFEST!
+/parkering-ved-frembanen/,redirect,/frembanen/,post,723,PARKERING VED FREMBANEN
+/frem-31-skoytebane-er-apen/,redirect,/frembanen/banetider-2/,post,758,Frem-31 skøytebane er åpen!!!
+/etterlysning-av-skoytesliper/,redirect,/bandy/,post,786,Etterlysning av skøytesliper
+/skoytedager-pa-frembanen/,redirect,/frembanen/banetider-2/,post,805,Skøytedager på Frembanen
+/frembanen-stengt/,redirect,/frembanen/,post,810,Frembanen stengt
+/innkalling-til-arsmote-i-sportsklubben-frem-31/,redirect,/kontaktpersoner/,post,817,INNKALLING TIL ÅRSMØTE I SPORTSKLUBBEN FREM-31
+/kontingent/,redirect,/bli-medlem/,post,825,KONTINGENT!
+/skoyterbandy-i-sfotiden/,redirect,/frembanen/banetider-2/,post,858,SKØYTER/BANDY  I  SFOTIDEN
+/885/,redirect,/bandy/,post,885,(uten tittel)
+/skoytebanen-er-apen-for-sesongen-1718/,redirect,/frembanen/banetider-2/,post,901,Skøytebanen er åpen for sesongen 2017/18
+/lystider-pa-frembanen/,redirect,/frembanen/banetider-2/,post,909,Lystider på Frembanen
+/innkalling-til-arsmote-i-sportsklubben-frem-31-2/,redirect,/kontaktpersoner/,post,937,Innkalling til årsmøte i Sportsklubben Frem-31
+/innmeldte-saker-til-arsmotet/,redirect,/kontaktpersoner/,post,950,Årsmøte – innkommet forslag nr 1
+/arsmote-innkommet-forslag-nr-2/,redirect,/kontaktpersoner/,post,953,Årsmøte – innkommet forslag nr 2
+/dugnad-pa-fremhuset/,redirect,/fremhuset/,post,968,Dugnad 5. og 6. mai
+/takk-til-dugnadsgjengen-5-og-6-mai/,redirect,/,post,974,Takk til dugnadsgjengen 5. og 6. mai:-)
+/omsetningsrekord-i-frems-17-mai-bod/,redirect,/,post,980,Omsetningsrekord i Frems 17.mai-bod
+/vil-du-vaere-med-a-pavirke-hva-vi-gjor-med-klubbhuset/,redirect,/fremhuset/,post,992,Vil du være med å påvirke hva vi gjør med klubbhuset?
+/parkering/,redirect,/frembanen/,post,995,Parkering
+/nicolai-og-kelly-har-giftet-seg/,redirect,/,post,1009,Nicolay og Kelly har giftet seg!
+/toaletter-i-kjelleren-pa-klubbhuset-apnet/,redirect,/fremhuset/,post,1021,Toaletter i kjelleren på klubbhuset åpnet
+/driftsmelding-lys/,redirect,/frembanen/,post,1026,"Driftsmelding, lys"
+/1046/,redirect,/bandy/,post,1046,(uten tittel)
+/nytt-medlemsregister/,redirect,/bli-medlem/,post,1052,Medlemsregister og innmelding
+/driftsmelding-lys-2/,redirect,/frembanen/,post,1102,"Driftsmelding, lys"
+/stadionur-pa-plass/,redirect,/frembanen/,post,1109,Stadionur på plass
+/den-kalde-fine-tida-er-pa-vei/,redirect,/frembanen/banetider-2/,post,1142,"Den kalde, fine tida"
+/banen-er-apen/,redirect,/frembanen/,post,1161,Banen er åpen!
+/lystider-i-julen/,redirect,/frembanen/banetider-2/,post,1167,Lystider i julen
+/vant-skyfler-og-annet-ma-av-banen-hver-kveld/,redirect,/frembanen/,post,1171,"Vant, skyfler og annet må av banen hver kveld!"
+/innkalling-til-arsmote/,redirect,/kontaktpersoner/,post,1178,Innkalling til årsmøte
+/vardugnad/,redirect,/,post,1238,Vårdugnad
+/takk-til-bidragsyterne-pa-dugnaden/,redirect,/,post,1252,Takk til bidragsyterne på dugnaden!
+/ny-rekordinntjening-til-klubben-pa-17-mai/,redirect,/,post,1259,Ny rekordinntjening til klubben på 17. mai!
+/tildeling-fra-sparebankstiftelsen-dnb/,redirect,/,post,1271,Tildeling fra Sparebankstiftelsen DNB
+/pamelding-til-fotball-og-bandytreningsleir-i-kongsvinger/,redirect,/bandy/,post,1286,Påmelding til Fotball og bandytreningsleir i Kongsvinger
+/velkommen-1-klassinger/,redirect,/velkommen-til-alle-1-klassinger/,post,1292,Velkommen 1. klassinger!
+/sproyting-av-banen/,redirect,/frembanen/,post,1323,Sprøyting av banen
+/frem-31-onsker-pafyll-til-styret/,redirect,/kontaktpersoner/,post,1329,Frem-31 ønsker påfyll til styret
+/innkalling-til-arsmote-i-frem-31-2020/,redirect,/kontaktpersoner/,post,1352,Innkalling til årsmøte
+/vedrorende-koronavirus/,redirect,/,post,1361,Vedrørende koronavirus
+/brukere-av-banen-vis-hensyn/,redirect,/frembanen/,post,1388,Brukere av banen: Vis hensyn!
+/apent-for-begrenset-trening/,redirect,/,post,1398,Åpent for begrenset trening
+/gratulerer-med-tildeling-fra-sparebankstiftelsen-dnb/,redirect,/,post,1414,GRATULERER MED TILDELING FRA SPAREBANKSTIFTELSEN DNB
+/takk-for-stotte-ved-uteblitt-17-mai/,redirect,/,post,1442,Takk for støtte ifbm. uteblitt 17.mai!
+/innkalling-til-arsmote-2/,redirect,/kontaktpersoner/,post,1451,Innkalling til årsmøte
+/sakliste-og-dokumenter-til-arsmotet/,redirect,/kontaktpersoner/,post,1455,Sakliste og -dokumenter til årsmøtet
+/frem-tildelt-koronastotte/,redirect,/,post,1477,Frem tildelt Koronastøtte
+/%ef%bb%bffrem-31-ma-ha-nye-medlemmer-i-styret/,redirect,/kontaktpersoner/,post,1579,FREM-31 må ha nye medlemmer i Styret
+/innkalling-til-arsmote-3/,redirect,/kontaktpersoner/,post,1593,Innkalling til årsmøte
+/arsmotet-arrangeres-digitalt-sakliste-og-dokumenter/,redirect,/kontaktpersoner/,post,1603,"Årsmøtet arrangeres digitalt , sakliste og -dokumenter."
+/gratulerer-med-tildeling-fra-sparebankstiftelsen-dnb-2/,redirect,/,post,1635,GRATULERER MED TILDELING FRA SPAREBANKSTIFTELSEN DNB
+/1648/,redirect,/bandy/,post,1648,Skøyte- og Bandy Skolen 2022/23
+/mini-fotball/,redirect,/velkommen-til-alle-1-klassinger/,post,1784,MINI-FOTBALL
+/dugnad-4-juni-2023/,redirect,/,post,1853,DUGNAD 4. JUNI 2023
+/fotballskole-3-5-juli-2023/,redirect,/sommerskole/,post,1856,Fotballskole 3.- 5. juli 2023
+/lyst-a-bidra-i-klubben-var/,redirect,/kontaktpersoner/,post,1873,Lyst å bidra i klubben vår?
+/arsmote-12-juni-2023/,redirect,/kontaktpersoner/,post,1878,Årsmøte 12. juni 2023
+/fotballcamp-apen-kiosk/,redirect,/sommerskole/,post,1910,Fotballcamp – åpen kiosk
+/god-sommer/,redirect,/,post,1914,God sommer!
+/frem-dagen-2023/,redirect,/,post,1919,Frem-dagen 2023 – Utsatt
+/category/all/,redirect,/,category,2,All
+/category/bandy-avdeling/,redirect,/bandy/,category,8,Bandy
+/category/bandy-avdeling/bandy-2008/,redirect,/bandy/,category,9,Bandy 2008
+/category/bandy-avdeling/bandy-2008-2009/,redirect,/bandy/,category,14,Bandy 2008 & 2009
+/category/bandy-avdeling/bandy-2009/,redirect,/bandy/,category,10,Bandy 2009
+/category/fotball-avdeling/,redirect,/fotball/,category,7,Fotball
+/category/fotball-avdeling/fotball-2004/,redirect,/fotball/,category,3,Fotball 2004
+/category/fotball-avdeling/fotball-2005/,redirect,/fotball/,category,4,Fotball 2005
+/category/fotball-avdeling/fotball-2006/,redirect,/fotball/,category,5,Fotball 2006
+/category/fotball-avdeling/fotball-2007/,redirect,/fotball/,category,6,Fotball 2007
+/category/frem-31/,redirect,/,category,19,Frem-31
+/category/frembanen/,redirect,/frembanen/,category,17,Frembanen
+/category/fremhuset/,redirect,/fremhuset/,category,18,Fremhuset
+/category/handball/,redirect,/,category,15,Håndball
+/category/handball/handball-j07/,redirect,/,category,16,Håndball J07
+/category/https-supporter-no-sportsklubben_frem-31-73414-black/,redirect,/,category,36,Nettbutikk
+/category/bandy-avdeling/skoyter/,redirect,/frembanen/banetider-2/,category,30,Skøyter
+/category/styret/,redirect,/kontaktpersoner/,category,31,Styret
+/category/uncategorized/,redirect,/,category,1,Uncategorized
+/tag/17-mai/,redirect,/,tag,35,17. mai
+/tag/arsmotet/,redirect,/kontaktpersoner/,tag,33,Årsmøtet
+/tag/bandy/,redirect,/bandy/,tag,27,Bandy
+/tag/fotball/,redirect,/fotball/,tag,22,Fotball
+/tag/fotball-test/,redirect,/fotball/,tag,11,Fotball test
+/tag/frem-31/,redirect,/,tag,25,Frem-31
+/tag/frembanen/,redirect,/frembanen/,tag,21,Frembanen
+/tag/fremhuset/,redirect,/fremhuset/,tag,28,Fremhuset
+/tag/handball/,redirect,/,tag,23,Håndball
+/tag/kontingent/,redirect,/bli-medlem/,tag,32,Kontingent
+/tag/kunstgress/,redirect,/frembanen/,tag,20,Kunstgress
+/tag/minirunde/,redirect,/,tag,24,Minirunde
+/tag/skoyter/,redirect,/frembanen/banetider-2/,tag,29,Skøyter
+/tag/styret/,redirect,/kontaktpersoner/,tag,26,Styret
+/author/fremadmin/,redirect,/,author,,

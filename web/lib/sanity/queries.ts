@@ -9,6 +9,17 @@ export const PAGE_PATHS_QUERY = defineQuery(
 
 export type PagePathsResult = string[];
 
+// Pages for the sitemap: every reachable page except those an editor has
+// hidden from search engines.
+export const SITEMAP_QUERY = defineQuery(
+  `*[_type == "page" && defined(path.fullPath) && seo.noIndex != true]{
+    "fullPath": path.fullPath,
+    _updatedAt
+  }`
+);
+
+export type SitemapResult = { fullPath: string; _updatedAt: string }[];
+
 // Image fields as `sanityImage()` reads them: the asset's dimensions plus the
 // editor's crop, hotspot and alt text.
 const IMAGE = `crop, hotspot, alt, decorative, asset->{ _id, metadata { dimensions } }`;

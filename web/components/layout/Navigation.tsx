@@ -87,7 +87,12 @@ function isCurrentPath(pathname: string, href: string): boolean {
   if (href.startsWith('http')) {
     return false;
   }
-  return safeDecode(pathname) === safeDecode(href);
+  return withoutTrailingSlash(safeDecode(pathname)) === withoutTrailingSlash(safeDecode(href));
+}
+
+// `/a/` and `/a` are the same page; `/` stays `/`.
+function withoutTrailingSlash(path: string): string {
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
 }
 
 function safeDecode(path: string): string {

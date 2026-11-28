@@ -19,6 +19,13 @@ const config = [
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },
+  {
+    // CommonJS can only import with require().
+    files: ['**/*.cjs'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
 ];
 
 export default config;

@@ -80,7 +80,9 @@ tests/e2e/             # Playwright tests
 - **Revalidation:** time-based ISR with a 60 s window (`revalidate = 60`). Reads go through Sanity's API CDN, which can add a few seconds, so published changes appear within about a minute. Pages published after a deploy render on their first request without a rebuild. Drafts never show; the client uses the `published` perspective.
 - **Build:** `pnpm build` queries Sanity for all page paths (`generateStaticParams`), so it needs the `NEXT_PUBLIC_SANITY_*` variables and network access.
 - **Shadowed paths:** `/ui` belongs to a hand-written route, which takes priority over the catch-all at exactly that path. A Sanity page with that `fullPath` never renders and is left out of the build (`SHADOWED_PATHS` in `lib/sanity/paths.ts`). Pages below it, such as `/ui/child`, render as usual.
-- **`/`:** unless `NEXT_PUBLIC_ENABLE_HOME_PAGE=true`, `next.config.mjs` still redirects `/` to `/frembanen`.
+- **Trailing slashes:** `trailingSlash: true`, so every page is served at `/path/`, matching the old WordPress URLs. Links, canonical URLs and the sitemap all use `pageHref()` from `lib/sanity/paths.ts`, so nothing the site emits costs a redirect hop.
+- **Old WordPress URLs:** `lib/redirects/legacy-urls.csv` lists every URL of the old frem-31.no — pages, posts, category, tag and author archives. Each either survives at the same URL or 301s to the page that replaced it, and `/?page_id=` and `/?p=` links redirect by WordPress id. `next.config.mjs` loads it through `lib/redirects/legacy.cjs`.
+- **Sitemap and robots:** `app/sitemap.ts` lists every published page except those with `seo.noIndex`; `app/robots.ts` points crawlers at it.
 
 ## Design Tokens
 

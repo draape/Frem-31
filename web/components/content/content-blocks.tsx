@@ -12,6 +12,7 @@ import { Sponsors, type SponsorLogo } from '@/components/content/sponsors';
 import { FeeTable, type FeeGroup } from '@/components/pricing/fee-table';
 import { PricingTiers, type Tier } from '@/components/pricing/pricing-tiers';
 import {
+  pageHref,
   resolveLink,
   sanityImage,
   type CallToActionBlock,
@@ -183,7 +184,11 @@ function CardSectionView({ block }: { block: CardSectionBlock }) {
           description={card.description ?? undefined}
           link={
             card.href
-              ? { label: 'Les mer', href: card.href, ariaLabel: `Les mer om ${card.title}` }
+              ? {
+                  label: 'Les mer',
+                  href: pageHref(card.href),
+                  ariaLabel: `Les mer om ${card.title}`,
+                }
               : undefined
           }
         />

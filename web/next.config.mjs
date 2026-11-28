@@ -1,3 +1,5 @@
+import { legacyRedirects } from './lib/redirects/legacy.cjs';
+
 // Fail the build up front, rather than at request time, when Sanity or the
 // site URL is not configured. The Sanity names are kept in sync with
 // lib/sanity/env.ts.
@@ -29,18 +31,11 @@ const nextConfig = {
       },
     ],
   },
+  // The old WordPress URLs all end in `/`. Matching them keeps every indexed
+  // URL and inbound link working without a redirect hop.
+  trailingSlash: true,
   async redirects() {
-    // Only redirect when feature flag is disabled
-    if (process.env.NEXT_PUBLIC_ENABLE_HOME_PAGE !== 'true') {
-      return [
-        {
-          source: '/',
-          destination: '/frembanen',
-          permanent: false,
-        },
-      ];
-    }
-    return [];
+    return legacyRedirects();
   },
 };
 
