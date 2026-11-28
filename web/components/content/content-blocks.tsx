@@ -8,6 +8,7 @@ import { Image } from '@/components/content/image';
 import { MapEmbed } from '@/components/content/map-embed';
 import { RichText } from '@/components/content/rich-text';
 import { Split } from '@/components/content/split';
+import { Sponsors, type SponsorLogo } from '@/components/content/sponsors';
 import { FeeTable, type FeeGroup } from '@/components/pricing/fee-table';
 import { PricingTiers, type Tier } from '@/components/pricing/pricing-tiers';
 import {
@@ -16,12 +17,14 @@ import {
   type CallToActionBlock,
   type CardSectionBlock,
   type ContentBlock,
+  type EasyplayCalendarBlock,
   type FeeTableBlock,
   type ImageSectionBlock,
   type MapEmbedBlock,
   type PricingTierItem,
   type PricingTiersBlock,
   type SplitBlock,
+  type SponsorsBlock,
   type TextBlock,
 } from '@/lib/sanity';
 
@@ -45,7 +48,7 @@ function renderBlock(block: ContentBlock) {
     case 'mapEmbed':
       return <MapEmbedView key={block._key} block={block as MapEmbedBlock} />;
     case 'easyplayCalendar':
-      return <EasyplayCalendarView key={block._key} />;
+      return <EasyplayCalendarView key={block._key} block={block as EasyplayCalendarBlock} />;
     case 'split':
       return <SplitView key={block._key} block={block as SplitBlock} />;
     case 'cardSection':
@@ -56,9 +59,38 @@ function renderBlock(block: ContentBlock) {
       return <CallToActionView key={block._key} block={block as CallToActionBlock} />;
     case 'pricingTiers':
       return <PricingTiersView key={block._key} block={block as PricingTiersBlock} />;
+    case 'sponsors':
+      return <SponsorsView key={block._key} block={block as SponsorsBlock} />;
     default:
       return <DevPlaceholder key={block._key} label={`Unknown block: ${block._type}`} />;
   }
+}
+
+// Sponsors without a name or a resolvable logo are dropped; the name doubles
+// as the logo's alt text, so a logo without one would be unlabelled.
+function SponsorsView({ block }: { block: SponsorsBlock }) {
+  const logos = (block.items ?? []).flatMap((item): SponsorLogo[] => {
+    const image = sanityImage(item.logo, { maxWidth: 400 });
+    if (!item.name || !image) {
+      return [];
+    }
+    return [
+      {
+        key: item._key,
+        name: item.name,
+        src: image.src,
+        width: image.width,
+        height: image.height,
+        href: item.url ?? undefined,
+      },
+    ];
+  });
+
+  if (logos.length === 0) {
+    return <DevPlaceholder label="sponsors without any logos" />;
+  }
+
+  return <Sponsors title={block.title ?? undefined} logos={logos} />;
 }
 
 function TextBlockView({ block }: { block: TextBlock }) {
@@ -101,12 +133,12 @@ function MapEmbedView({ block }: { block: MapEmbedBlock }) {
   );
 }
 
-// The block has no settings; the calendar is fixed in `CalendarEmbed`. No
-// vertical padding, like the hand-written page it replaces.
-function EasyplayCalendarView() {
+// The block only picks the pitch; URL and fallback live in `CalendarEmbed`.
+// No vertical padding, like the hand-written page it replaces.
+function EasyplayCalendarView({ block }: { block: EasyplayCalendarBlock }) {
   return (
     <Section maxWidth="layout" padding="none">
-      <CalendarEmbed />
+      <CalendarEmbed pitch={block.pitch} />
     </Section>
   );
 }

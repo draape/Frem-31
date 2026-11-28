@@ -6,17 +6,24 @@ import { Footer } from './Footer';
 type SiteShellProps = {
   headerItems: NavigationItem[];
   footerGroups: FooterGroup[];
+  footerAddress?: string;
   facebookUrl?: string;
   children: React.ReactNode;
 };
 
 // Header, main and footer around a page, used by the root layout.
-export function SiteShell({ headerItems, footerGroups, facebookUrl, children }: SiteShellProps) {
+export function SiteShell({
+  headerItems,
+  footerGroups,
+  footerAddress,
+  facebookUrl,
+  children,
+}: SiteShellProps) {
   return (
     <>
       <Header items={headerItems} />
       <main className={mainStyles}>{children}</main>
-      <Footer groups={footerGroups} facebookUrl={facebookUrl} />
+      <Footer groups={footerGroups} address={footerAddress} facebookUrl={facebookUrl} />
     </>
   );
 }

@@ -47,6 +47,7 @@ export default async function RootLayout({
         <SiteShell
           headerItems={toHeaderItems(settings)}
           footerGroups={toFooterGroups(settings)}
+          footerAddress={settings?.footerAddress ?? undefined}
           facebookUrl={settings?.facebook ?? undefined}
         >
           {children}

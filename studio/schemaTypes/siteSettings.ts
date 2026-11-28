@@ -30,6 +30,13 @@ export const siteSettings = defineType({
       options: {collapsible: true, collapsed: false},
       fields: [
         defineField({
+          name: 'address',
+          title: 'Address',
+          type: 'text',
+          rows: 2,
+          description: 'Shown under the club name in the footer. Line breaks are kept.',
+        }),
+        defineField({
           name: 'columns',
           title: 'Columns',
           type: 'array',

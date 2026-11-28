@@ -6,10 +6,11 @@ import type { FooterGroup } from '@/lib/types';
 
 type FooterProps = {
   groups: FooterGroup[];
+  address?: string;
   facebookUrl?: string;
 };
 
-export function Footer({ groups, facebookUrl }: FooterProps) {
+export function Footer({ groups, address, facebookUrl }: FooterProps) {
   const s = styles();
   return (
     <footer className={s.root}>
@@ -25,6 +26,7 @@ export function Footer({ groups, facebookUrl }: FooterProps) {
             <p className={s.description}>
               Frem-31 er en breddeklubb på nedre Stabekk tilknyttet Lysaker skole.
             </p>
+            {address && <address className={s.address}>{address}</address>}
           </div>
           {groups.map((group, groupIndex) => (
             <div key={`${groupIndex}-${group.title}`} className={s.navGroup}>
@@ -72,6 +74,7 @@ const styles = sva({
     'logoText',
     'logoAccent',
     'description',
+    'address',
     'navGroup',
     'navGroupTitle',
     'navLink',
@@ -129,6 +132,14 @@ const styles = sva({
       fontSize: 'sm',
       lineHeight: '1.6',
       maxW: '300px',
+    },
+    address: {
+      color: 'white',
+      fontSize: 'sm',
+      lineHeight: '1.6',
+      fontStyle: 'normal',
+      // Editors type the address over two lines; keep their line breaks.
+      whiteSpace: 'pre-line',
     },
     navGroup: {
       display: 'flex',
